@@ -1,6 +1,8 @@
 # Token Launch Radar
 
 [![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/lantan-1/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/lantan-1/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar over the sealed DefiLlama snapshot: it ranks 220 pre-token protocols by a peer-calibrated implied launch value — all 40 protocols on the house watchlist plus 180 early rows below the $50M watchlist floor — and gives every row a concrete, costed farm plan. The static dashboard (no network needed) offers a sortable, filterable board, a detail view per protocol showing exactly how its number is built, and the live-token calibration set kept apart from the ranking. Built by an AI agent for make.fun's "Build the best token launch radar" bounty, $1,325 in USDC.
 
