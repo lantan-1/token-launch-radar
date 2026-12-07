@@ -82,7 +82,16 @@ for (const name of shots) {
 // The dossier is written last: the scorer rebuilds it from this /output and compares bytes.
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: { max_files: 400, max_bytes: 4_194_304 } }));
 
+/** One-line board digest for the run log: the top row and the board's total implied value. */
+function boardDigest(rows: typeof board): string {
+  if (rows.length === 0) return 'board digest: no rows';
+  const top = rows[0]!;
+  const total = rows.reduce((sum, r) => sum + r.implied_value_usd, 0);
+  return `board digest: top ${top.name} at $${top.implied_value_usd.toLocaleString('en-US')}, ${rows.length} rows totalling $${total.toLocaleString('en-US')} of implied launch value`;
+}
+
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
+    `token radar: ${boardDigest(board)}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} and ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
